@@ -30,18 +30,22 @@ export const business = {
   },
   // Business address on the company domain (owner-confirmed, Nov 2026).
   email: 'office@fosinternational.com',
-  address: {
-    street: 'Calle Penetracion 6',
-    neighborhood: 'Buena Vista 1ra',
+   address: {
+    street: 'Avenida Jacobo Majluta No. 23, apartamento No. 8, tercer nivel',
+    neighborhood: 'Marañón II',
     locality: 'Villa Mella',
-    city: 'Santo Domingo',
+    city: 'Santo Domingo Norte',
     countryCode: 'DO',
-    country: { fr: 'République Dominicaine', en: 'Dominican Republic', es: 'República Dominicana' },
+    country: {
+      fr: 'République Dominicaine',
+      en: 'Dominican Republic',
+      es: 'República Dominicana',
+    },
   },
   landmark: {
-    fr: 'En face de la pharmacie Buena Vista',
-    en: 'Opposite Farmacia Buena Vista',
-    es: 'Frente a la Farmacia Buena Vista',
+    fr: '',
+    en: '',
+    es: '',
   },
   timeZone: 'America/Santo_Domingo',
   // Office hours (appointment required). Days use ISO numbering: 1 = Monday … 7 = Sunday.
@@ -62,10 +66,11 @@ export const addressLine = (lang: Lang) =>
 // Maps search for the client-supplied landmark ("frente a la farmacia Buena Vista"), which Google
 // pins precisely on Calle Penetracion; the office is opposite it. We never set our own coordinates.
 // (A search for the street address alone only centres on the general area, without a pin.)
-const mapQuery = () => encodeURIComponent('Farmacia Buena Vista, Calle Penetracion, Villa Mella, Santo Domingo Norte');
+const mapQuery = () => '18.5595474,-69.9149551';
 
-export const directionsUrl = () => 'https://www.google.com/maps/search/?api=1&query=' + mapQuery();
+export const directionsUrl = () =>
+  'https://www.google.com/maps/search/?api=1&query=' + mapQuery();
 
 /** Keyless Google Maps embed of the same address search (lazy-loaded iframe). */
-export const mapEmbedUrl = (lang: Lang) => `https://www.google.com/maps?q=${mapQuery()}&hl=${lang}&z=16&output=embed`;
-
+export const mapEmbedUrl = (lang: Lang) =>
+  `https://www.google.com/maps?q=${mapQuery()}&hl=${lang}&z=17&output=embed`;

@@ -1,3 +1,4 @@
+
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
@@ -11,7 +12,6 @@ import VideoCard from '../components/VideoCard.astro';
 import OfficeInfo from '../components/OfficeInfo.astro';
 import Flag from '../components/Flag.astro';
 import Scripture from '../components/Scripture.astro';
-import SurveySection from '../components/SurveySection.astro';
 import portrait from '../assets/photos/fernando-portrait-blue.jpg';
 import officePortrait from '../assets/photos/fernando-portrait-office.jpg';
 import { business } from '../config/business';
@@ -46,6 +46,40 @@ const reassuranceIcons = { message: 'message', list: 'list', languages: 'languag
 
 <Base lang={lang} pageId="home" title={title} description={description}>
   <section class="hero">
+
+    <!-- Survey card -->
+    <a
+      class="hero__voice"
+      href="https://forms.gle/fKCJpGoy2Qe5zBb26"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <strong>
+        {lang === 'fr'
+          ? 'Votre voix compte'
+          : lang === 'es'
+            ? 'Tu voz cuenta'
+            : 'Your voice matters'}
+      </strong>
+
+      <span>
+        {lang === 'fr'
+          ? 'Pour les Haïtiens à l’étranger'
+          : lang === 'es'
+            ? 'Para los haitianos en el extranjero'
+            : 'For Haitians abroad'}
+      </span>
+
+      <span class="hero__voice-button">
+        {lang === 'fr'
+          ? 'Participer'
+          : lang === 'es'
+            ? 'Participar'
+            : 'Participate'}
+        <Icon name="arrowRight" size={16} />
+      </span>
+    </a>
+
     <div class="container hero__grid">
       <div class="hero__text">
         <p class="eyebrow hero__eyebrow">{h.eyebrow}</p>
@@ -131,8 +165,6 @@ const reassuranceIcons = { message: 'message', list: 'list', languages: 'languag
       </div>
     </div>
   </section>
-
-  <SurveySection lang={lang} />
 
   <section class="assure" aria-labelledby="assure-title">
     <div class="container">
@@ -324,15 +356,184 @@ const reassuranceIcons = { message: 'message', list: 'list', languages: 'languag
     padding-block: clamp(2.5rem, 1.5rem + 4vw, 5.5rem) clamp(3rem, 2rem + 4vw, 6rem);
     overflow: hidden;
   }
+
+  
+  
+/* ---------- Responsive Survey ---------- */
+
+.hero__voice {
+  position: absolute;
+  top: 1rem;
+  left: 2rem;
+  z-index: 10;
+  display: grid;
+  gap: 0.4rem;
+  width: 260px;
+  max-width: calc(100% - 2rem);
+  margin: 0;
+  padding: 0.9rem 1rem;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--red);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: var(--navy);
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: box-shadow var(--dur) var(--ease);
+}
+
+.hero__voice strong {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.hero__voice > span:not(.hero__voice-button) {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.hero__voice-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  margin-top: 0.4rem;
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--red);
+  color: var(--white);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+/* Laptop: move survey right without changing its layout */
+@media (min-width: 900px) and (max-width: 1799px) {
+  .hero__voice {
+    position: absolute !important;
+    top: 1rem !important;
+    left: auto !important;
+    right: 1rem !important;
+    width: 260px !important;
+    max-width: 260px !important;
+    margin: 0 !important;
+  }
+}
+
+/* Tablet: keep the original tablet layout */
+@media (max-width: 899px) {
+  .hero {
+    padding-top: 0 !important;
+  }
+
+  .hero__voice {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 0.75rem;
+    row-gap: 0.2rem;
+    width: 100%;
+    max-width: none;
+    margin: 0 auto 1rem;
+    padding: 0.75rem 1.25rem;
+    border-left: none;
+    border-radius: 0;
+    box-sizing: border-box;
+  }
+
+  .hero__voice strong {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 1rem;
+  }
+
+  .hero__voice > span:not(.hero__voice-button) {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 0.85rem;
+  }
+
+  .hero__voice-button {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    margin-top: 0;
+    min-height: 38px;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  .hero__grid {
+    padding-top: 0;
+  }
+}
+
+/* Mobile */
+@media (max-width: 599px) {
+  .hero__voice {
+    margin: 0 auto 0.75rem;
+    padding: 0.6rem 1rem;
+    column-gap: 0.5rem;
+    row-gap: 0.1rem;
+  }
+
+  .hero__voice strong {
+    font-size: 0.9rem;
+  }
+
+  .hero__voice > span:not(.hero__voice-button) {
+    font-size: 0.75rem;
+  }
+
+  .hero__voice-button {
+    min-height: 34px;
+    padding: 0.4rem 0.7rem;
+    font-size: 0.75rem;
+  }
+}
+
+.hero__voice:hover {
+  transform: none;
+  box-shadow: var(--shadow);
+}
+
+.hero__voice:hover .hero__voice-button {
+  background: var(--red);
+}
+
+.hero__voice:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__voice {
+    transition: none;
+  }
+}
+
+
+
   .hero__grid {
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     gap: clamp(2rem, 1rem + 4vw, 5rem);
     align-items: center;
   }
+
   .hero__who {
     display: none;
   }
+
   @media (max-width: 599px) {
     .hero__eyebrow {
       display: none;
@@ -362,26 +563,31 @@ const reassuranceIcons = { message: 'message', list: 'list', languages: 'languag
       flex: none;
     }
   }
+
   .hero__title {
     display: grid;
     gap: 0.1em;
     font-size: clamp(2.35rem, 1.5rem + 2.9vw, 3.9rem);
     margin-bottom: 1.5rem;
   }
+
   /* One sentence over two lines, in a single brand navy. */
   .hero__title,
   .hero__title > span {
     color: var(--navy);
   }
+
   /* Phones get the shorter second line so "Un" is never stranded above "accompagnement". */
   .hero__l2-short {
     display: none;
   }
+
   @media (max-width: 379px) {
     .hero__title {
       font-size: 2.05rem;
     }
   }
+
   @media (max-width: 599px) {
     .hero__l2-full {
       display: none;
@@ -390,9 +596,11 @@ const reassuranceIcons = { message: 'message', list: 'list', languages: 'languag
       display: inline;
     }
   }
+
   .dot {
     color: var(--red);
   }
+
   .hero__lead {
     font-size: clamp(1.125rem, 1rem + 0.4vw, 1.3rem);
     line-height: 1.55;
@@ -400,6 +608,7 @@ const reassuranceIcons = { message: 'message', list: 'list', languages: 'languag
     max-width: 36rem;
     margin-bottom: 1.1rem;
   }
+
   /* Destination list: flag + country, two columns on phones, three from tablets up. */
   .hero__countries {
     list-style: none;
@@ -410,6 +619,7 @@ const reassuranceIcons = { message: 'message', list: 'list', languages: 'languag
     gap: 0.5rem;
     max-width: 38rem;
   }
+
   .hero__countries li {
     display: flex;
     align-items: center;
@@ -425,6 +635,7 @@ const reassuranceIcons = { message: 'message', list: 'list', languages: 'languag
     line-height: 1.2;
     color: var(--navy);
   }
+
   .hero__countries .hero__countries-more {
     padding: 0;
     border-style: dashed;
@@ -432,6 +643,7 @@ const reassuranceIcons = { message: 'message', list: 'list', languages: 'languag
     background: transparent;
     box-shadow: none;
   }
+
   .hero__countries-more a {
     display: flex;
     align-items: center;
@@ -442,13 +654,16 @@ const reassuranceIcons = { message: 'message', list: 'list', languages: 'languag
     color: var(--navy);
     text-decoration: none;
   }
+
   .hero__countries-more a:hover {
     background: var(--sky);
   }
+
   .hero__countries-more :global(.icon) {
     color: var(--red);
     flex: none;
   }
+
   @media (max-width: 599px) {
     .hero__countries {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -459,10 +674,12 @@ const reassuranceIcons = { message: 'message', list: 'list', languages: 'languag
       gap: 0.5rem;
     }
   }
+
   .hero__ctas .btn {
     min-height: 52px;
     padding-inline: 1.5rem;
   }
+
   .hero__facts {
     list-style: none;
     padding: 0;
@@ -473,14 +690,17 @@ const reassuranceIcons = { message: 'message', list: 'list', languages: 'languag
     color: var(--muted);
     font-weight: 600;
   }
+
   .hero__facts li {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
   }
+
   .hero__facts :global(.icon) {
     color: var(--red);
   }
+
   .hero__facts a {
     color: var(--navy);
     min-height: 44px;
@@ -493,6 +713,7 @@ const reassuranceIcons = { message: 'message', list: 'list', languages: 'languag
     justify-self: center;
     width: min(100%, 460px);
   }
+
   .hero__frame {
     position: relative;
     z-index: 1;
@@ -502,12 +723,14 @@ const reassuranceIcons = { message: 'message', list: 'list', languages: 'languag
     background: var(--navy);
     box-shadow: var(--shadow-lg);
   }
+
   .hero__frame :global(.hero__img) {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: 45% 20%;
   }
+
   .hero__route {
     position: absolute;
     z-index: 2;
@@ -519,6 +742,7 @@ const reassuranceIcons = { message: 'message', list: 'list', languages: 'languag
     pointer-events: none;
     overflow: visible;
   }
+
   @media (prefers-reduced-motion: no-preference) {
     .hero__route-path {
       animation: route-draw 1600ms var(--ease) 200ms both;
@@ -540,6 +764,7 @@ const reassuranceIcons = { message: 'message', list: 'list', languages: 'languag
       }
     }
   }
+
   .hero__tag {
     position: absolute;
     z-index: 3;
@@ -554,17 +779,20 @@ const reassuranceIcons = { message: 'message', list: 'list', languages: 'languag
     border-left: 3px solid var(--red);
     max-width: 16rem;
   }
+
   .hero__tag-name {
     font-family: var(--font-display);
     font-weight: 800;
     color: var(--navy);
     font-size: 1.1rem;
   }
+
   .hero__tag-role {
     font-size: 0.875rem;
     color: var(--muted);
     line-height: 1.35;
   }
+
   @media (max-width: 899px) {
     .hero__grid {
       grid-template-columns: 1fr;
@@ -588,6 +816,7 @@ const reassuranceIcons = { message: 'message', list: 'list', languages: 'languag
     border-bottom: 1px solid var(--border);
     background: var(--white);
   }
+
   .assure__list {
     list-style: none;
     margin: 0;
@@ -595,16 +824,19 @@ const reassuranceIcons = { message: 'message', list: 'list', languages: 'languag
     display: grid;
     grid-template-columns: repeat(4, 1fr);
   }
+
   .assure__list li {
     display: grid;
     grid-template-columns: 44px 1fr;
     gap: 0.9rem;
     padding: 1.75rem 1.5rem 1.75rem 0;
   }
+
   .assure__list li + li {
     border-left: 1px solid var(--border);
     padding-left: 1.5rem;
   }
+
   .assure__icon {
     display: grid;
     place-items: center;
@@ -614,16 +846,19 @@ const reassuranceIcons = { message: 'message', list: 'list', languages: 'languag
     background: var(--sky);
     color: var(--navy);
   }
+
   .assure h3 {
     font-size: 1.05rem;
     margin: 0.2rem 0 0.25rem;
   }
+
   .assure p {
     margin: 0;
     color: var(--muted);
     font-size: 0.975rem;
     line-height: 1.5;
   }
+
   @media (max-width: 1023px) {
     .assure__list {
       grid-template-columns: repeat(2, 1fr);
@@ -636,6 +871,7 @@ const reassuranceIcons = { message: 'message', list: 'list', languages: 'languag
       border-top: 1px solid var(--border);
     }
   }
+
   @media (max-width: 599px) {
     .assure__list {
       grid-template-columns: 1fr;
@@ -659,19 +895,23 @@ const reassuranceIcons = { message: 'message', list: 'list', languages: 'languag
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
     gap: 1rem;
   }
+
   .card-grid--3 {
     grid-template-columns: repeat(3, 1fr);
   }
+
   @media (max-width: 1023px) {
     .card-grid--3 {
       grid-template-columns: repeat(2, 1fr);
     }
   }
+
   @media (max-width: 639px) {
     .card-grid--3 {
       grid-template-columns: 1fr;
     }
   }
+
   .more-link {
     margin: 1.75rem 0 0;
   }
@@ -683,22 +923,26 @@ const reassuranceIcons = { message: 'message', list: 'list', languages: 'languag
     gap: clamp(2rem, 1rem + 4vw, 5rem);
     align-items: center;
   }
+
   .person__media {
     border-radius: var(--radius-lg);
     overflow: hidden;
     aspect-ratio: 4 / 5;
     box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.6);
   }
+
   .person__media :global(img) {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: 50% 15%;
   }
+
   .person__text p {
     color: #d4e0ee;
     font-size: 1.075rem;
   }
+
   .person__team {
     list-style: none;
     margin: 1.75rem 0 2rem;
@@ -707,6 +951,7 @@ const reassuranceIcons = { message: 'message', list: 'list', languages: 'languag
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
     gap: 0.75rem;
   }
+
   .person__team li {
     display: grid;
     grid-template-columns: 52px 1fr;
@@ -717,9 +962,11 @@ const reassuranceIcons = { message: 'message', list: 'list', languages: 'languag
     background: rgb(255 255 255 / 0.06);
     border: 1px solid rgb(255 255 255 / 0.1);
   }
+
   .person__team li:first-child {
     border-color: rgb(255 107 110 / 0.55);
   }
+
   .person__team :global(.person__face) {
     width: 52px;
     height: 52px;
@@ -728,17 +975,20 @@ const reassuranceIcons = { message: 'message', list: 'list', languages: 'languag
     object-position: 50% 18%;
     border: 2px solid rgb(255 255 255 / 0.85);
   }
+
   .person__team span {
     display: grid;
     font-size: 0.875rem;
     line-height: 1.3;
     color: #c4d3e4;
   }
+
   .person__team strong {
     color: var(--white);
     font-family: var(--font-display);
     font-size: 0.95rem;
   }
+
   @media (max-width: 899px) {
     .person__grid {
       grid-template-columns: 1fr;
@@ -754,15 +1004,18 @@ const reassuranceIcons = { message: 'message', list: 'list', languages: 'languag
     display: grid;
     gap: 1rem;
   }
+
   .stories--photo {
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     align-items: stretch;
   }
+
   .stories__photo {
     margin: 0;
     display: flex;
     flex-direction: column;
   }
+
   .stories__photo :global(img) {
     border-radius: var(--radius-lg);
     width: 100%;
@@ -771,11 +1024,13 @@ const reassuranceIcons = { message: 'message', list: 'list', languages: 'languag
     object-fit: cover;
     object-position: 40% 50%;
   }
+
   .stories__photo figcaption {
     font-size: 0.9rem;
     color: var(--muted);
     margin-top: 0.6rem;
   }
+
   .stories__quotes {
     list-style: none;
     margin: 0;
@@ -783,6 +1038,7 @@ const reassuranceIcons = { message: 'message', list: 'list', languages: 'languag
     display: grid;
     gap: 1rem;
   }
+
   @media (max-width: 899px) {
     .stories--photo {
       grid-template-columns: 1fr;
@@ -801,20 +1057,24 @@ const reassuranceIcons = { message: 'message', list: 'list', languages: 'languag
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1rem;
   }
+
   .photo-strip figure {
     margin: 0;
   }
+
   .photo-strip :global(img) {
     width: 100%;
     aspect-ratio: 4 / 5;
     object-fit: cover;
     border-radius: var(--radius-lg);
   }
+
   .photo-strip figcaption {
     margin-top: 0.6rem;
     font-size: 0.9rem;
     color: var(--muted);
   }
+
   @media (max-width: 1023px) {
     .photo-strip {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -823,6 +1083,7 @@ const reassuranceIcons = { message: 'message', list: 'list', languages: 'languag
       display: none;
     }
   }
+
   @media (max-width: 639px) {
     .photo-strip {
       grid-template-columns: 1fr;
@@ -841,6 +1102,7 @@ const reassuranceIcons = { message: 'message', list: 'list', languages: 'languag
     grid-template-columns: repeat(3, 1fr);
     gap: 0.75rem;
   }
+
   .guide-links a {
     display: grid;
     grid-template-columns: 20px 1fr 18px;
@@ -856,18 +1118,25 @@ const reassuranceIcons = { message: 'message', list: 'list', languages: 'languag
     text-decoration: none;
     line-height: 1.35;
   }
+
   .guide-links a:hover {
     border-color: var(--navy);
   }
+
   .guide-links :global(.icon) {
     color: var(--red);
   }
+
   @media (max-width: 899px) {
     .guide-links {
       grid-template-columns: 1fr;
     }
   }
+
   .office-cta {
     margin-top: 2rem;
   }
+
+
+
 </style>

@@ -34,7 +34,6 @@ const rows = d.hours.days.map((name, i) => {
           <span class="office__address-hint">{d.office.openInMaps} <Icon name="arrowUpRight" size={16} /></span>
           <span class="visually-hidden">{d.videos.external}</span>
         </a>
-        <span class="office__landmark">{d.office.landmark}{d.sep}{business.landmark[lang]}</span>
       </dd>
     </div>
     {showContacts && (
@@ -62,9 +61,6 @@ const rows = d.hours.days.map((name, i) => {
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
           allowfullscreen></iframe>
-        <figcaption>
-          <Icon name="info" size={14} /> {d.office.mapNote}
-        </figcaption>
       </figure>
     )
   }
